@@ -1,136 +1,61 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { videos } from '@/lib/data';
-import { getVideoEmbed } from '@/utils/video';
+import { useEffect, useRef, useState } from 'react';
+import { assetUrl, videos } from '@/lib/data';
+import { getVideoEmbed, posterForVideo } from '@/utils/video';
 import SectionHeader from '@/components/SectionHeader';
 import ReelsViewer from './ReelsViewer';
 
-/**
- * Filter tabs + card grid + reels viewer, without a section wrapper, so the
- * gallery page can drop it inside its own Photos/Videos tabs.
- */
 export function VideoGrid({ reveal = false }: { reveal?: boolean }) {
-  const [filter, setFilter] = useState('all');
   const [reelsIndex, setReelsIndex] = useState<number | null>(null);
-  const gridRef = useRef<HTMLDivElement | null>(null);
-
-  // Tabs are derived from the data. The original hardcoded tab values
-  // (advertisements, weddings, ...) against a `category` field the video
-  // records never had, so every tab but "All" came back empty.
-  const tags = useMemo(() => {
-    const seen = new Map<string, string>();
-    for (const v of videos) {
-      const key = v.tag.toLowerCase().replace(/\s+/g, '-');
-      if (!seen.has(key)) seen.set(key, v.tag);
-    }
-    return Array.from(seen, ([key, label]) => ({ key, label }));
-  }, []);
-
-  const filtered = useMemo(
-    () =>
-      filter === 'all'
-        ? videos
-        : videos.filter((v) => v.tag.toLowerCase().replace(/\s+/g, '-') === filter),
-    [filter]
-  );
 
   return (
     <>
-      <div
-        className={`filter-tabs${reveal ? ' reveal-up' : ''}`}
-        id="videoFilterTabs"
-        role="tablist"
-        aria-label="Video categories"
-      >
-        <button
-          className={`filter-tab${filter === 'all' ? ' active' : ''}`}
-          role="tab"
-          aria-selected={filter === 'all'}
-          onClick={() => setFilter('all')}
-        >
-          All Videos
-        </button>
-        {tags.map((t) => (
-          <button
-            key={t.key}
-            className={`filter-tab${filter === t.key ? ' active' : ''}`}
-            role="tab"
-            aria-selected={filter === t.key}
-            onClick={() => setFilter(t.key)}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      <div
-        className={`video-grid${reveal ? ' reveal-up' : ''}`}
-        id="videoGrid"
-        ref={gridRef}
-      >
-        {filtered.length === 0 && (
-          <p style={{ textAlign: 'center', color: 'var(--clr-gray-500)', padding: '2rem' }}>
-            No videos in this category yet.
-          </p>
-        )}
-        {filtered.map((v) => {
-          const index = videos.indexOf(v);
+      <div className={`video-grid${reveal ? ' reveal-up' : ''}`} id="videoGrid">
+        {videos.map((v, index) => {
           const embed = getVideoEmbed(v.videoUrl);
-          const tagClass =
-            v.tag === 'Client Story'
-              ? 'video-card-tag video-card-tag--client'
-              : 'video-card-tag';
+          const src = assetUrl(v.videoUrl);
 
           return (
-            <div
+            <button
+              type="button"
               key={`${v.videoUrl}-${index}`}
               className="video-card"
-              role="button"
-              tabIndex={0}
-              data-video={encodeURI(v.videoUrl)}
+              data-video={src}
               data-video-type={embed.type}
+              aria-label={`Open production ${index + 1} in the video viewer`}
               onClick={() => setReelsIndex(index)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setReelsIndex(index);
-                }
-              }}
             >
               {embed.type === 'youtube' && embed.videoId ? (
                 <iframe
                   src={`https://www.youtube.com/embed/${embed.videoId}?mute=1&controls=0&showinfo=0&modestbranding=1&rel=0`}
-                  title={v.title}
-                  frameBorder="0"
+                  title={`Production ${index + 1}`}
                   allow="encrypted-media; picture-in-picture"
                   loading="lazy"
                 />
-              ) : embed.type === 'instagram' ? (
+              ) : embed.type === 'instagram' || embed.type === 'facebook' ? (
                 <iframe
                   src={embed.embedUrl}
-                  title={v.title}
-                  frameBorder="0"
-                  allow="encrypted-media"
-                  loading="lazy"
-                />
-              ) : embed.type === 'facebook' ? (
-                <iframe
-                  src={embed.embedUrl}
-                  title={v.title}
-                  frameBorder="0"
+                  title={`Production ${index + 1}`}
                   allow="encrypted-media"
                   loading="lazy"
                 />
               ) : (
-                <VideoPreview src={encodeURI(v.videoUrl)} title={v.title} />
+                <VideoPreview
+                  src={src}
+                  poster={assetUrl(posterForVideo(v.videoUrl))}
+                />
               )}
-              <div className="video-card-overlay">
-                <span className={tagClass}>{v.tag}</span>
-                <h3 className="video-card-title">{v.title}</h3>
-                <p className="video-card-desc">{v.description}</p>
-              </div>
-            </div>
+              <span className="video-card-scrim" aria-hidden="true" />
+              <span className="video-card-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22">
+                  <path d="M8 5.6v12.8L19 12z" fill="currentColor" />
+                </svg>
+              </span>
+              <span className="video-card-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </button>
           );
         })}
       </div>
@@ -155,11 +80,9 @@ export default function VideoShowcase() {
   );
 }
 
-/** Only one preview downloads/decodes at a time, even in the dense bento grid. */
 let activePreview: HTMLVideoElement | null = null;
 
-/** Autoplaying muted preview; playback only starts once the card is in view. */
-function VideoPreview({ src, title }: { src: string; title: string }) {
+function VideoPreview({ src, poster }: { src: string; poster: string }) {
   const ref = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
@@ -191,7 +114,7 @@ function VideoPreview({ src, title }: { src: string; title: string }) {
           else pause();
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.45 }
     );
     io.observe(el);
     return () => {
@@ -207,9 +130,10 @@ function VideoPreview({ src, title }: { src: string; title: string }) {
       loop
       playsInline
       preload="none"
+      poster={poster || undefined}
       disablePictureInPicture
       src={src}
-      title={title}
+      aria-hidden="true"
     />
   );
 }

@@ -1,9 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import Image from 'next/image';
 import type { GalleryPost } from '@/types';
-import { thumbUrl, thumbSrcSet, galleryPosts as staticGalleryPosts } from '@/lib/data';
+import { largeImageUrl, galleryPosts as staticGalleryPosts } from '@/lib/data';
 import Lightbox from './Lightbox';
+
+const BLUR_DATA_URL =
+  'data:image/svg+xml;charset=utf-8,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 2 3%22%3E%3Crect width%3D%222%22 height%3D%223%22 fill%3D%22%231f2937%22%2F%3E%3C%2Fsvg%3E';
 
 function sameImageUrl(a?: string, b?: string): boolean {
   if (!a || !b) return false;
@@ -15,26 +19,42 @@ function intrinsicSize(url?: string): { width?: number; height?: number } {
   return {};
 }
 
+function isGenericAlt(alt?: string, title?: string): boolean {
+  const a = (alt || '').trim().toLowerCase();
+  if (!a) return true;
+  if (a === 'syed production shoot') return true;
+  if (title && a === title.trim().toLowerCase()) return true;
+  return false;
+}
+
 function normalizePost(p: any, idx = 0): GalleryPost {
+  const title = typeof p?.title === 'string' && p.title.trim() ? p.title.trim() : 'Portfolio item';
   const images = [...(p.images || [])]
     .map((img: any, i: number) => {
       if (typeof img === 'string') {
-        return { imageUrl: img, altText: p.title, hidden: i >= 5, sortOrder: i + 1, ...intrinsicSize(img), _i: i };
+        return { imageUrl: img, altText: `${title} - photo ${i + 1}`, hidden: i >= 5, sortOrder: i + 1, ...intrinsicSize(img), _i: i };
       }
       const so = typeof img.sortOrder === 'number' && Number.isFinite(img.sortOrder) ? img.sortOrder : i + 1;
-      return { ...img, altText: img.altText || p.title, sortOrder: so, ...intrinsicSize(img.imageUrl), _i: i };
+      const rawAlt = typeof img.altText === 'string' ? img.altText.trim() : '';
+      return {
+        ...img,
+        altText: isGenericAlt(rawAlt, title) ? `${title} - photo ${i + 1}` : rawAlt,
+        sortOrder: so,
+        ...intrinsicSize(img.imageUrl),
+        _i: i,
+      };
     })
     .sort((a: any, b: any) => (a.sortOrder - b.sortOrder) || (a._i - b._i))
     .map((img: any, i: number) => ({
       imageUrl: img.imageUrl,
-      altText: img.altText,
+      altText: img.altText || `${title} - photo ${i + 1}`,
       hidden: Boolean(img.hidden),
       sortOrder: i + 1,
       width: img.width,
       height: img.height,
     }));
   const sortOrder = typeof p.sortOrder === 'number' && Number.isFinite(p.sortOrder) ? p.sortOrder : idx + 1;
-  return { id: p.id || p.title, title: p.title, category: p.category, coverImage: p.coverImage || images[0]?.imageUrl, images, sortOrder };
+  return { id: p.id || title, title, category: p.category, coverImage: p.coverImage || images[0]?.imageUrl, images, sortOrder };
 }
 
 function normalizePosts(posts?: GalleryPost[]): GalleryPost[] {
@@ -121,6 +141,7 @@ export default function GalleryGrid({
   const [loadedRatios, setLoadedRatios] = useState<Record<string, number>>({});
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const gridRef = useRef<HTMLDivElement | null>(null);
+  const hasInitialPosts = Boolean(initialPosts?.length);
 
   const allTiles = useMemo(() => buildTiles(posts), [posts]);
   const visibleTiles = expanded ? allTiles : allTiles.filter((tile) => !tile.hidden);
@@ -131,9 +152,10 @@ export default function GalleryGrid({
     setPosts(normalizePosts(initialPosts));
   }, [initialPosts]);
 
-  // Always refresh from the API so newly uploaded/published admin posts appear
-  // without waiting for ISR revalidation or a hard refresh.
+  // Refresh from API only when server didn't provide posts, so SSR/ISR content
+  // is stable and we avoid unnecessary refetches/layout shifts.
   useEffect(() => {
+    if (hasInitialPosts) return;
     let cancelled = false;
     fetch('/api/gallery', { cache: 'no-store' })
       .then((res) => res.json())
@@ -141,17 +163,17 @@ export default function GalleryGrid({
         if (cancelled) return;
         if (data.success && Array.isArray(data.posts) && data.posts.length > 0) {
           setPosts(normalizePosts(data.posts));
-        } else if (!initialPosts?.length) {
+        } else {
           setPosts(normalizePosts(staticGalleryPosts));
         }
       })
       .catch(() => {
-        if (!initialPosts?.length) setPosts(normalizePosts(staticGalleryPosts));
+        if (!cancelled) setPosts(normalizePosts(staticGalleryPosts));
       });
     return () => {
       cancelled = true;
     };
-  }, [initialPosts]);
+  }, [hasInitialPosts]);
 
   useEffect(() => {
     const el = gridRef.current;
@@ -181,21 +203,13 @@ export default function GalleryGrid({
     };
   }, []);
 
-  // An image can finish downloading before React hydrates, so its onLoad never
-  // fires. Mark those tiles loaded on mount to remove the skeleton overlay.
+  // next/image can hydrate after load; ensure completed images reveal.
   useEffect(() => {
     const imgs = gridRef.current?.querySelectorAll<HTMLImageElement>('.gallery-item-img');
     imgs?.forEach((img) => {
-      const tile = img.parentElement;
-      if (!img.complete || !tile) return;
-      if (img.naturalWidth > 0) {
-        tile.classList.add('is-loaded');
-        const key = img.dataset.ratioKey;
-        if (key && img.naturalHeight > 0) {
-          const ratio = img.naturalWidth / img.naturalHeight;
-          setLoadedRatios((prev) => (prev[key] === ratio ? prev : { ...prev, [key]: ratio }));
-        }
-      }
+      if (!img.complete || img.naturalWidth <= 0) return;
+      const tile = img.closest('.gallery-item');
+      tile?.classList.add('is-loaded');
     });
   }, [shownTiles]);
 
@@ -203,29 +217,27 @@ export default function GalleryGrid({
 
   const showToggle = collapsible && allTiles.length >= collapsedLimit;
 
+  if (shownTiles.length === 0) {
+    return <p className="gallery-empty">No portfolio items available yet. Please check back soon.</p>;
+  }
+
   return (
     <>
-      <div
-        ref={gridRef}
-        className="gallery-grid"
-        id="galleryGrid"
-        data-collapsed={collapsible && !expanded ? 'true' : undefined}
-      >
+      <div ref={gridRef} className="gallery-grid" id="galleryGrid">
         {shownTiles.map((tile, tileIndex) => {
           const ratioKey = tile.imageUrl.replace(/^\/+/, '');
           const useOriginal = Boolean(failedImages[ratioKey]);
-          const coverSrc = useOriginal ? tile.imageUrl : thumbUrl(tile.imageUrl, 640);
-          const coverSrcSet = useOriginal ? undefined : thumbSrcSet(tile.imageUrl);
+          const rawSrc = useOriginal ? largeImageUrl(tile.imageUrl) : tile.imageUrl;
+          const imageSrc = /^https?:\/\//i.test(rawSrc) || rawSrc.startsWith('/') ? rawSrc : `/${rawSrc}`;
           const ratio = loadedRatios[ratioKey] ?? (tile.width && tile.height ? tile.width / tile.height : 2 / 3);
           const imageHeight = gridMetrics.columnWidth ? gridMetrics.columnWidth / ratio : 0;
           const rowSpan = imageHeight
             ? Math.max(1, Math.ceil((imageHeight + gridMetrics.rowGap) / (gridMetrics.rowUnit + gridMetrics.rowGap)))
             : undefined;
-          const eager = tileIndex < 8;
-          const open = () =>
-            setOpenCoords({ postIndex: tile.postIndex, imageIndex: tile.imageIndex });
+          const eager = tileIndex < 4;
+          const open = () => setOpenCoords({ postIndex: tile.postIndex, imageIndex: tile.imageIndex });
           const markLoaded = (img: HTMLImageElement) => {
-            const el = img.parentElement;
+            const el = img.closest('.gallery-item');
             el?.classList.add('is-loaded');
             el?.classList.remove('is-failed');
             if (img.naturalWidth > 0 && img.naturalHeight > 0) {
@@ -235,7 +247,7 @@ export default function GalleryGrid({
           };
           return (
             <div
-              key={`${tile.post.id}-${tile.imageIndex}-${coverSrc}`}
+              key={`${tile.post.id}-${tile.imageIndex}-${ratioKey}`}
               className="gallery-item"
               style={{ '--row-span': rowSpan } as CSSProperties}
               role="button"
@@ -249,22 +261,24 @@ export default function GalleryGrid({
                 }
               }}
             >
-              <img
+              <Image
                 className="gallery-item-img"
-                src={coverSrc}
-                srcSet={coverSrcSet}
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 300px"
+                src={imageSrc}
                 alt={tile.altText}
-                width={tile.width}
-                height={tile.height}
-                data-ratio-key={ratioKey}
-                style={{ aspectRatio: String(ratio) }}
+                width={tile.width ?? 1400}
+                height={tile.height ?? 2100}
+                quality={70}
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 300px"
+                style={{ aspectRatio: String(ratio), width: '100%', height: 'auto' }}
+                priority={eager}
                 loading={eager ? 'eager' : 'lazy'}
-                fetchPriority={tileIndex < 4 ? 'high' : 'auto'}
+                fetchPriority={eager ? 'high' : 'auto'}
+                placeholder="blur"
+                blurDataURL={BLUR_DATA_URL}
                 decoding="async"
                 onLoad={(e) => markLoaded(e.currentTarget)}
                 onError={() => {
-                  setFailedImages((prev) => (prev[ratioKey] ? prev : { ...prev, [ratioKey]: true }));
+                  if (!useOriginal) setFailedImages((prev) => (prev[ratioKey] ? prev : { ...prev, [ratioKey]: true }));
                 }}
               />
               {tile.post.images.length > 1 && (
@@ -282,21 +296,14 @@ export default function GalleryGrid({
       {showToggle && (
         <div className="gallery-see-more">
           <button
-            className="btn btn-outline gallery-toggle-btn"
+            className={`btn btn-outline gallery-toggle-btn${expanded ? ' active' : ''}`}
             id="gallerySeeMore"
             onClick={toggle}
             aria-expanded={expanded}
           >
             {expanded ? 'See Less' : 'See More'}
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path
-                d={
-                  expanded
-                    ? 'M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z'
-                    : 'M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z'
-                }
-                fill="currentColor"
-              />
+              <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" fill="currentColor" />
             </svg>
           </button>
         </div>

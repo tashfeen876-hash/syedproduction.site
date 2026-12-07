@@ -45,3 +45,11 @@ export function getVideoEmbed(url: string): VideoEmbed {
 
   return { type: 'direct', embedUrl: url };
 }
+
+export function posterForVideo(videoUrl: string): string {
+  const cleaned = videoUrl.replace(/^\/+/, '');
+  const parts = cleaned.split('/');
+  const file = parts.pop()?.replace(/\.[^./]+$/, '.jpg');
+  if (!file) return '';
+  return [...parts, 'posters', file].join('/');
+}

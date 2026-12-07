@@ -27,9 +27,6 @@ export interface Review {
 }
 
 export interface Video {
-  title: string;
-  description: string;
-  tag: string;
   videoUrl: string;
   sortOrder: number;
 }

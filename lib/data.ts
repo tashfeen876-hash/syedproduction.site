@@ -25,85 +25,85 @@ export const galleryPosts: GalleryPost[] = [
     id: 'studio-session-1',
     title: 'Studio Production Session A',
     images: [
-      { imageUrl: 'images/gallery/016A5232.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/016A5554.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/016A5694.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/016A6854.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/016A7255.JPG', altText: 'Syed Production shoot', hidden: false },
+      { imageUrl: 'images/gallery/016A5232.JPG', altText: 'Studio production session portrait', hidden: false },
+      { imageUrl: 'images/gallery/016A5554.JPG', altText: 'Studio production session behind the scenes', hidden: false },
+      { imageUrl: 'images/gallery/016A5694.JPG', altText: 'Studio production session creative shot', hidden: false },
+      { imageUrl: 'images/gallery/016A6854.JPG', altText: 'Studio production session cinematic frame', hidden: false },
+      { imageUrl: 'images/gallery/016A7255.JPG', altText: 'Studio production session final setup', hidden: false },
     ],
   },
   {
     id: 'studio-session-2',
     title: 'Studio Production Session B',
     images: [
-      { imageUrl: 'images/gallery/016A7313.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/016A7354.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/016A7448.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/016A7491.JPG', altText: 'Syed Production shoot', hidden: false },
+      { imageUrl: 'images/gallery/016A7313.JPG', altText: 'Studio production session lighting setup', hidden: false },
+      { imageUrl: 'images/gallery/016A7354.JPG', altText: 'Studio production session close-up frame', hidden: false },
+      { imageUrl: 'images/gallery/016A7448.JPG', altText: 'Studio production session wide composition', hidden: false },
+      { imageUrl: 'images/gallery/016A7491.JPG', altText: 'Studio production session editorial shot', hidden: false },
     ],
   },
   {
     id: 'cinematic-event-1',
     title: 'Cinematic Event Series A',
     images: [
-      { imageUrl: 'images/gallery/3C4A5309.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/3C4A5429.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/DSC00440.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/DSC00488.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/DSC00518.JPG', altText: 'Syed Production shoot', hidden: false },
+      { imageUrl: 'images/gallery/3C4A5309.JPG', altText: 'Cinematic event coverage wide shot', hidden: false },
+      { imageUrl: 'images/gallery/3C4A5429.JPG', altText: 'Cinematic event coverage candid moment', hidden: false },
+      { imageUrl: 'images/gallery/DSC00440.JPG', altText: 'Cinematic event coverage detail shot', hidden: false },
+      { imageUrl: 'images/gallery/DSC00488.JPG', altText: 'Cinematic event coverage audience moment', hidden: false },
+      { imageUrl: 'images/gallery/DSC00518.JPG', altText: 'Cinematic event coverage stage view', hidden: false },
     ],
   },
   {
     id: 'cinematic-event-2',
     title: 'Cinematic Event Series B',
     images: [
-      { imageUrl: 'images/gallery/DSC00542.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/DSC00546.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/DSC00579.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/DSC01185.JPG', altText: 'Syed Production shoot', hidden: false },
-      { imageUrl: 'images/gallery/DSC01270.JPG', altText: 'Syed Production shoot', hidden: false },
+      { imageUrl: 'images/gallery/DSC00542.JPG', altText: 'Cinematic event coverage portrait', hidden: false },
+      { imageUrl: 'images/gallery/DSC00546.JPG', altText: 'Cinematic event coverage close-up', hidden: false },
+      { imageUrl: 'images/gallery/DSC00579.JPG', altText: 'Cinematic event coverage celebration moment', hidden: false },
+      { imageUrl: 'images/gallery/DSC01185.JPG', altText: 'Cinematic event coverage venue shot', hidden: false },
+      { imageUrl: 'images/gallery/DSC01270.JPG', altText: 'Cinematic event coverage ambient frame', hidden: false },
     ],
   },
   {
     id: 'cinematic-event-3',
     title: 'Cinematic Event Series C',
     images: [
-      { imageUrl: 'images/gallery/DSC01310.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC01418.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC01916.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC02039.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC02069.JPG', altText: 'Syed Production shoot', hidden: true },
+      { imageUrl: 'images/gallery/DSC01310.JPG', altText: 'Cinematic event coverage night scene', hidden: true },
+      { imageUrl: 'images/gallery/DSC01418.JPG', altText: 'Cinematic event coverage candid portrait', hidden: true },
+      { imageUrl: 'images/gallery/DSC01916.JPG', altText: 'Cinematic event coverage highlight moment', hidden: true },
+      { imageUrl: 'images/gallery/DSC02039.JPG', altText: 'Cinematic event coverage wide composition', hidden: true },
+      { imageUrl: 'images/gallery/DSC02069.JPG', altText: 'Cinematic event coverage documentary frame', hidden: true },
     ],
   },
   {
     id: 'cinematic-event-4',
     title: 'Cinematic Event Series D',
     images: [
-      { imageUrl: 'images/gallery/DSC02160.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC02194.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC02227.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC02309.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC02367.JPG', altText: 'Syed Production shoot', hidden: true },
+      { imageUrl: 'images/gallery/DSC02160.JPG', altText: 'Cinematic event coverage emotional moment', hidden: true },
+      { imageUrl: 'images/gallery/DSC02194.JPG', altText: 'Cinematic event coverage scene detail', hidden: true },
+      { imageUrl: 'images/gallery/DSC02227.JPG', altText: 'Cinematic event coverage crowd shot', hidden: true },
+      { imageUrl: 'images/gallery/DSC02309.JPG', altText: 'Cinematic event coverage performance frame', hidden: true },
+      { imageUrl: 'images/gallery/DSC02367.JPG', altText: 'Cinematic event coverage atmosphere shot', hidden: true },
     ],
   },
   {
     id: 'cinematic-event-5',
     title: 'Cinematic Event Series E',
     images: [
-      { imageUrl: 'images/gallery/DSC02419.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC04563.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC09472.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/DSC09537.JPG', altText: 'Syed Production shoot', hidden: true },
+      { imageUrl: 'images/gallery/DSC02419.JPG', altText: 'Cinematic event coverage closing moment', hidden: true },
+      { imageUrl: 'images/gallery/DSC04563.JPG', altText: 'Cinematic event coverage outdoor frame', hidden: true },
+      { imageUrl: 'images/gallery/DSC09472.JPG', altText: 'Cinematic event coverage dramatic lighting', hidden: true },
+      { imageUrl: 'images/gallery/DSC09537.JPG', altText: 'Cinematic event coverage final frame', hidden: true },
     ],
   },
   {
     id: 'editorial-collection',
     title: 'Editorial & Commercial Collection',
     images: [
-      { imageUrl: 'images/gallery/IMG_1266.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/IMG_4983.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/M4M05012.JPG', altText: 'Syed Production shoot', hidden: true },
-      { imageUrl: 'images/gallery/M4M05048.JPG', altText: 'Syed Production shoot', hidden: true },
+      { imageUrl: 'images/gallery/IMG_1266.JPG', altText: 'Editorial and commercial portrait', hidden: true },
+      { imageUrl: 'images/gallery/IMG_4983.JPG', altText: 'Editorial and commercial lifestyle shot', hidden: true },
+      { imageUrl: 'images/gallery/M4M05012.JPG', altText: 'Editorial and commercial campaign frame', hidden: true },
+      { imageUrl: 'images/gallery/M4M05048.JPG', altText: 'Editorial and commercial studio shot', hidden: true },
     ],
   },
 ];
@@ -151,20 +151,6 @@ export function destinationsByCategory(category: string) {
 export function formatPrice(value: number): string {
   return `PKR ${value.toLocaleString('en-US')}`;
 }
-
-/** Normalised filter key for a video's tag, e.g. "Client Story" -> "client-story". */
-export function videoFilterKey(tag: string): string {
-  return tag.toLowerCase().replace(/\s+/g, '-');
-}
-
-/**
- * Video filter tabs derived from the data. The original hardcoded tab values
- * (advertisements, weddings, ...) against a `category` field the records never
- * had, so every tab except "All" rendered an empty grid.
- */
-export const videoFilters = Array.from(
-  new Map(videos.map((v) => [videoFilterKey(v.tag), v.tag]))
-).map(([key, label]) => ({ key, label }));
 
 /**
  * Percent-encodes a root-relative asset path, leaving the separators alone.

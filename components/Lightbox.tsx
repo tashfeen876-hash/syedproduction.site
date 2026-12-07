@@ -1,9 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import type { GalleryPost } from '@/types';
 import { largeImageUrl } from '@/lib/data';
+
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export default function Lightbox({
   posts,
@@ -18,6 +21,10 @@ export default function Lightbox({
   const [imageIndex, setImageIndex] = useState(0);
   const { lock, unlock } = useScrollLock();
   const isOpen = openCoords !== null;
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const titleId = useId();
 
   useEffect(() => {
     if (openCoords !== null) {
@@ -28,8 +35,16 @@ export default function Lightbox({
 
   useEffect(() => {
     if (!isOpen) return;
+    restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     lock();
-    return () => unlock();
+    const focusTimer = window.setTimeout(() => {
+      (closeButtonRef.current ?? dialogRef.current)?.focus();
+    }, 0);
+    return () => {
+      window.clearTimeout(focusTimer);
+      unlock();
+      restoreFocusRef.current?.focus?.();
+    };
   }, [isOpen, lock, unlock]);
 
   const [mounted, setMounted] = useState(false);
@@ -59,21 +74,23 @@ export default function Lightbox({
       : currentOptimizedSrc
     : '';
 
-  const sourceFor = useCallback(
+  const displaySourceFor = useCallback(
     (post: number, image: number) => {
       const images = posts[post]?.images ?? [];
       const item = images[image] ?? images[0];
-      return item ? largeImageUrl(item.imageUrl) : '';
+      if (!item) return '';
+      const original = item.imageUrl;
+      return lightboxFallback[original] ? original : largeImageUrl(original);
     },
-    [posts]
+    [posts, lightboxFallback]
   );
 
   const nextSrc = currentImages.length > 1
-    ? sourceFor(postIndex, (imageIndex + 1) % currentImages.length)
-    : sourceFor((postIndex + 1) % posts.length, 0);
+    ? displaySourceFor(postIndex, (imageIndex + 1) % currentImages.length)
+    : displaySourceFor((postIndex + 1) % posts.length, 0);
   const prevSrc = currentImages.length > 1
-    ? sourceFor(postIndex, (imageIndex - 1 + currentImages.length) % currentImages.length)
-    : sourceFor((postIndex - 1 + posts.length) % posts.length, 0);
+    ? displaySourceFor(postIndex, (imageIndex - 1 + currentImages.length) % currentImages.length)
+    : displaySourceFor((postIndex - 1 + posts.length) % posts.length, 0);
 
   // Outer navigation (different posts)
   const goPost = useCallback(
@@ -99,7 +116,41 @@ export default function Lightbox({
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const root = dialogRef.current;
+        if (!root) return;
+        const focusable = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+          (el) => !el.hidden && el.getAttribute('aria-hidden') !== 'true'
+        );
+        if (focusable.length === 0) {
+          e.preventDefault();
+          root.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) {
+          e.preventDefault();
+          root.focus();
+          return;
+        }
+        const active = document.activeElement;
+        if (e.shiftKey) {
+          if (active === first || !root.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+        return;
+      }
       if (e.key === 'ArrowLeft') {
         if (currentImages.length > 1) goImage(-1);
         else goPost(-1);
@@ -149,26 +200,37 @@ export default function Lightbox({
 
   useEffect(() => {
     if (!isOpen) return;
-    const preload = [currentImage?.imageUrl, nextSrc, prevSrc];
+    const preload = [currentSrc, nextSrc, prevSrc];
     for (const src of preload) {
       if (!src) continue;
       const prefetch = new Image();
       prefetch.src = src;
     }
-  }, [isOpen, currentImage?.imageUrl, nextSrc, prevSrc]);
+  }, [isOpen, currentSrc, nextSrc, prevSrc]);
+
+  const title = currentPost?.title ?? 'Portfolio image';
 
   return (
     <div
+      ref={dialogRef}
       className={`lightbox${fadingIn ? ' open' : ''}`}
       id="galleryLightbox"
       hidden={!mounted}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      tabIndex={-1}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
+      <h2 id={titleId} className="visually-hidden">
+        {title}
+      </h2>
       <button
+        ref={closeButtonRef}
         className="lightbox-close"
         id="lightboxClose"
         onClick={onClose}
@@ -210,9 +272,10 @@ export default function Lightbox({
             className={`lightbox-img${photoState === 'ready' ? ' ready' : ''}`}
             id="lightboxImg"
             src={currentSrc}
-            alt={currentImage?.altText ?? ''}
+            alt={currentImage?.altText || `${title} photo`}
             decoding="async"
             fetchPriority="high"
+            loading="eager"
             onLoad={() => setPhotoState('ready')}
             onError={() => {
               if (currentOriginalSrc && !lightboxFallback[currentOriginalSrc] && currentSrc !== currentOriginalSrc) {

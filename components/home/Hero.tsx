@@ -1,24 +1,37 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { settings } from '@/lib/data';
 
-const HERO_IMAGE = '/images/IMG_8245.webp';
+const HERO_IMAGES = ['/images/IMG_8245.webp'];
 
 export default function Hero() {
   const hero = settings.hero;
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setActive((i) => (i + 1) % HERO_IMAGES.length);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, []);
 
   return (
     <section className="hero" id="hero">
       <div className="hero-carousel" aria-hidden="true">
-        <div className="hero-slide active">
-          <Image
-            src={HERO_IMAGE}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            style={{ objectFit: 'cover' }}
-          />
-        </div>
+        {HERO_IMAGES.map((src, i) => (
+          <div key={src} className={`hero-slide${i === active ? ' active' : ''}`}>
+            <Image
+              src={src}
+              alt=""
+              fill
+              priority={i === 0}
+              sizes="100vw"
+              style={{ objectFit: 'cover' }}
+            />
+          </div>
+        ))}
       </div>
 
       <div className="hero-overlay" />

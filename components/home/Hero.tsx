@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { settings } from '@/lib/data';
 
-const HERO_IMAGES = ['/images/IMG_8245.webp'];
+const HERO_IMAGES = ['/images/IMG_8245.jpeg'];
 
 export default function Hero() {
   const hero = settings.hero;

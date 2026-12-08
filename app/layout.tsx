@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Playfair_Display, Inter } from 'next/font/google';
 import '@/styles/globals.css';
 import { siteUrl } from '@/utils/whatsapp';
 import { organizationSchema, websiteSchema } from '@/utils/seo';
@@ -6,6 +7,19 @@ import SiteNav from '@/components/SiteNav';
 import DarkModeScript from '@/components/DarkModeScript';
 import DeadLinkGuard from '@/components/DeadLinkGuard';
 import JsonLd from '@/components/JsonLd';
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-playfair',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
 
 // Trimmed to sit inside the ~155 character window Google renders, so the
 // strongest claim is the part that actually shows up in results.
@@ -88,7 +102,7 @@ export const metadata: Metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0b1f17',
+  themeColor: '#0A0A0B',
 };
 
 export default function RootLayout({
@@ -97,7 +111,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${playfair.variable} ${inter.variable}`}
+    >
       <head>
         <DarkModeScript />
         <JsonLd data={organizationSchema} />

@@ -202,7 +202,7 @@ export default function CompanyProfilePage() {
         </section>
 
         {/* Services Section */}
-        <section className="section dark-section" id="services" style={{ background: 'linear-gradient(160deg, #0b2618, #1b4332)', color: 'white' }}>
+        <section className="section dark-section" id="services" style={{ background: 'linear-gradient(160deg, #0A0A0B, #1A1A1D)', color: 'white' }}>
           <div className="container">
             <div className="section-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '25px', marginBottom: '42px' }}>
               <div>
@@ -255,7 +255,7 @@ export default function CompanyProfilePage() {
                 { title: 'Reliability', text: 'Clear communication, careful planning and dependable delivery.' },
                 { title: 'Growth', text: 'Continually learning and adopting tools and technologies that improve our work.' },
               ].map((v, idx) => (
-                <div key={idx} className="value" style={{ background: 'var(--clr-surface)', border: '1px solid rgba(45, 106, 79, 0.12)', padding: '23px', borderRadius: '14px' }}>
+                <div key={idx} className="value" style={{ background: 'var(--clr-surface)', border: '1px solid rgba(201, 169, 97, 0.18)', padding: '23px', borderRadius: '14px' }}>
                   <b style={{ fontSize: '16px', color: 'var(--clr-primary-dark)' }}>{v.title}</b>
                   <p style={{ fontSize: '13px', color: 'var(--clr-gray-600)', margin: '10px 0 0', lineHeight: '1.5' }}>{v.text}</p>
                 </div>
@@ -278,8 +278,8 @@ export default function CompanyProfilePage() {
             </div>
             <div className="project-grid project-grid-profile">
               {PROJECTS.map((p, idx) => (
-                <article key={idx} className="project" style={{ background: 'white', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 4px 18px rgba(27, 67, 50, 0.08)', border: '1px solid rgba(45, 106, 79, 0.08)' }}>
-                  <div className="project-image" style={{ height: '205px', position: 'relative', overflow: 'hidden', background: '#fff' }}>
+                <article key={idx} className="project" style={{ background: 'var(--card)', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 4px 18px rgba(0, 0, 0, 0.35)', border: '1px solid rgba(201, 169, 97, 0.12)' }}>
+                  <div className="project-image" style={{ height: '205px', position: 'relative', overflow: 'hidden', background: 'var(--bg-alt)' }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       loading="lazy"
@@ -333,7 +333,7 @@ export default function CompanyProfilePage() {
         </section>
 
         {/* CEO Message */}
-        <section className="section ceo" style={{ background: 'linear-gradient(180deg, #fff, var(--clr-surface))' }}>
+        <section className="section ceo" style={{ background: 'linear-gradient(180deg, #0A0A0B, #121214)' }}>
           <div className="container ceo-wrap">
             <div className="ceo-image" style={{ height: '450px', borderRadius: '16px', overflow: 'hidden', background: 'var(--clr-gray-200)', boxShadow: '0 8px 30px rgba(27, 67, 50, 0.12)' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -362,16 +362,16 @@ export default function CompanyProfilePage() {
         <TeamSection />
 
         {/* Contact Section */}
-        <section className="section contact-section" id="contact" style={{ background: 'var(--clr-navy-deep)', color: 'white' }}>
+        <section className="section contact-section" id="contact" style={{ background: 'var(--bg)', color: 'white' }}>
           <div className="container">
-            <div className="contact-panel" style={{ border: '1px solid rgba(212, 160, 60, 0.28)', borderRadius: '20px', padding: 'clamp(28px, 5vw, 60px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '30px', background: 'linear-gradient(120deg, var(--clr-primary-dark), var(--clr-navy-deep))' }}>
+            <div className="contact-panel" style={{ border: '1px solid rgba(201, 169, 97, 0.28)', borderRadius: '20px', padding: 'clamp(28px, 5vw, 60px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '30px', background: 'linear-gradient(120deg, #1A1A1D, #0A0A0B)' }}>
               <div>
                 <div className="eyebrow" style={{ color: 'var(--clr-accent-light)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' }}>Have a story to tell?</div>
                 <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', margin: '12px 0', color: '#fff' }}>Let’s make<br />something meaningful.</h2>
                 <p style={{ color: 'rgba(255, 255, 255, 0.75)', maxWidth: '490px', lineHeight: '1.6' }}>
                   Tell us about your next film, event, campaign or creative project. We’d be glad to discuss how we can bring it to life.
                 </p>
-                <Link className="btn btn-gold" href="mailto:syed.production.ltd@gmail.com" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '12px 20px', borderRadius: '999px', background: 'linear-gradient(135deg, var(--clr-accent), var(--clr-accent-light))', color: 'var(--clr-navy-deep)', fontWeight: 700, fontSize: '13px', marginTop: '20px' }}>
+                <Link className="btn btn-gold" href="mailto:syed.production.ltd@gmail.com" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '12px 20px', borderRadius: '999px', fontWeight: 700, fontSize: '13px', marginTop: '20px' }}>
                   Discuss a project ↗
                 </Link>
               </div>

@@ -8,7 +8,9 @@ const STAR_PATH =
   'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z';
 
 const panelStyle = {
-  background: '#fff',
+  background: '#1A1A1D',
+  color: '#B8B4AA',
+  border: '1px solid #2A2A2E',
   borderRadius: 12,
   padding: '2rem',
   width: 420,
@@ -21,8 +23,10 @@ const panelStyle = {
 const fieldStyle = {
   width: '100%',
   padding: '0.5rem 0.6rem',
-  border: '1px solid #e2e8f0',
+  border: '1px solid #2A2A2E',
   borderRadius: 8,
+  background: '#121214',
+  color: '#F5F1E8',
   fontFamily: 'inherit',
   fontSize: '0.9rem',
 } as const;
@@ -112,31 +116,27 @@ export default function ReviewModal({ open, onClose }: { open: boolean; onClose:
         <button
           onClick={close}
           aria-label="Close review form"
+          className="gold-icon"
           style={{
             position: 'absolute',
             top: '0.75rem',
             right: '0.75rem',
-            background: 'none',
-            border: 'none',
-            fontSize: '1.5rem',
-            cursor: 'pointer',
-            color: '#64748b',
-            lineHeight: 1,
+            zIndex: 2,
           }}
         >
           &times;
         </button>
-        <h3 id="reviewModalTitle" style={{ color: '#1B4332', marginBottom: '1rem', fontSize: '1.25rem' }}>
+        <h3 id="reviewModalTitle" style={{ color: '#F5F1E8', marginBottom: '1rem', fontSize: '1.25rem' }}>
           Write a Review
         </h3>
 
         {error && (
-          <div style={{ background: '#fef2f2', color: '#ef4444', padding: '0.6rem', borderRadius: 8, marginBottom: '0.75rem', fontSize: '0.85rem' }}>
+          <div style={{ background: 'rgba(239,68,68,0.12)', color: '#F87171', padding: '0.6rem', borderRadius: 8, marginBottom: '0.75rem', fontSize: '0.85rem' }}>
             {error}
           </div>
         )}
         {success && (
-          <div style={{ background: '#f0fdf4', color: '#16a34a', padding: '0.6rem', borderRadius: 8, marginBottom: '0.75rem', fontSize: '0.85rem' }}>
+          <div style={{ background: 'rgba(74,222,128,0.12)', color: '#4ADE80', padding: '0.6rem', borderRadius: 8, marginBottom: '0.75rem', fontSize: '0.85rem' }}>
             {success}
           </div>
         )}
@@ -180,7 +180,7 @@ export default function ReviewModal({ open, onClose }: { open: boolean; onClose:
                     viewBox="0 0 24 24"
                     width="28"
                     height="28"
-                    style={{ color: v <= shown ? '#D4A03C' : '#e2e8f0', transition: 'color 0.15s' }}
+                    style={{ color: v <= shown ? '#C9A961' : '#2A2A2E', transition: 'color 0.15s' }}
                     aria-hidden="true"
                   >
                     <path d={STAR_PATH} fill="currentColor" />
@@ -205,18 +205,8 @@ export default function ReviewModal({ open, onClose }: { open: boolean; onClose:
 
           <button
             type="submit"
-            style={{
-              width: '100%',
-              padding: '0.65rem',
-              background: '#2D6A4F',
-              color: '#fff',
-              border: 'none',
-              borderRadius: 8,
-              fontFamily: 'inherit',
-              fontSize: '0.95rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
+            className="gold-btn"
+            style={{ width: '100%', padding: '0.8rem', fontSize: '0.95rem', cursor: 'pointer' }}
           >
             Submit Review
           </button>

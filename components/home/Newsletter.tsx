@@ -21,9 +21,7 @@ export default function Newsletter() {
                 width: 'auto',
                 height: 'auto',
                 padding: '0.85rem 2rem',
-                borderRadius: 'var(--radius-md)',
                 fontSize: '0.95rem',
-                fontWeight: 600,
               }}
             >
               Chat on WhatsApp

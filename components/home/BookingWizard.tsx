@@ -211,7 +211,7 @@ export default function BookingWizard({
               <h3>Review Your Booking</h3>
               <div className="booking-review" id="bookingReview">
                 {!destination ? (
-                  <p style={{ textAlign: 'center', color: '#94a3b8' }}>
+                  <p style={{ textAlign: 'center', color: '#8F8B81' }}>
                     Please select a service first.
                   </p>
                 ) : (
@@ -254,11 +254,11 @@ export default function BookingWizard({
               <div className="booking-confirm">
                 <div className="confirm-icon">
                   <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
-                    <circle cx="40" cy="40" r="38" fill="none" stroke="#2D6A4F" strokeWidth="3" />
+                    <circle cx="40" cy="40" r="38" fill="none" stroke="#C9A961" strokeWidth="3" />
                     <path
                       d="M24 40l10 10 22-22"
                       fill="none"
-                      stroke="#2D6A4F"
+                      stroke="#C9A961"
                       strokeWidth="3"
                       strokeLinecap="round"
                       strokeLinejoin="round"

@@ -108,7 +108,7 @@ function buildPlan(budget: string, duration: string, style: string, interests: s
     <p>${formatChatText(intro)}</p>
     <div class="itinerary-card">
       <h4>Your ${DURATION_MAP[duration] ?? duration} ${STYLE_LABEL[style] ?? style} Production Plan</h4>
-      <p style="font-size:12px; color:#64748b; margin-bottom:8px;">Scale: ${BUDGET_MAP[budget] ?? budget} | Interests: ${list.join(', ')}</p>
+      <p style="font-size:12px; color:#8F8B81; margin-bottom:8px;">Scale: ${BUDGET_MAP[budget] ?? budget} | Interests: ${list.join(', ')}</p>
       ${dayRows.join('')}
       ${tail}
     </div>

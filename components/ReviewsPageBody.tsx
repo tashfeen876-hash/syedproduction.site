@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import ReviewModal from '@/components/ReviewModal';
 import GoogleReviews from '@/components/GoogleReviews';
+import ReviewsGrid from '@/components/ReviewsGrid';
 
 export default function ReviewsPageBody() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -10,7 +11,7 @@ export default function ReviewsPageBody() {
   return (
     <>
       <div className="reviews-widget">
-        <GoogleReviews />
+        <GoogleReviews fallback={<ReviewsGrid />} />
       </div>
 
       {/*

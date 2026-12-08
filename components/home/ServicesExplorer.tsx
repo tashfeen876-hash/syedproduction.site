@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react';
 import { destinations } from '@/lib/data';
 import type { Destination } from '@/types';
 import { serviceEnquiry, whatsappUrl } from '@/utils/whatsapp';
-import { FeaturedServices, ServicesGrid } from '@/components/home/Services';
+import { ServicesGrid } from '@/components/home/Services';
 import DestinationModal from '@/components/DestinationModal';
 
 /**
@@ -35,7 +35,6 @@ export default function ServicesExplorer() {
 
   return (
     <>
-      <FeaturedServices onOpen={openService} />
       <ServicesGrid onOpen={openService} />
       <DestinationModal
         destination={destination}

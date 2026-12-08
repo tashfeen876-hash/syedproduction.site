@@ -1,5 +1,6 @@
 import type { GalleryPost } from '@/types';
 import Hero from '@/components/home/Hero';
+import CollectionSection from '@/components/home/CollectionSection';
 import PhotoGallery from '@/components/home/PhotoGallery';
 import VideoShowcase from '@/components/home/VideoShowcase';
 import ReviewsSection from '@/components/home/ReviewsSection';
@@ -21,6 +22,7 @@ export default function HomeSections({ galleryPosts }: { galleryPosts: GalleryPo
   return (
     <>
       <Hero />
+      <CollectionSection />
       <PhotoGallery posts={galleryPosts} />
       <VideoShowcase />
       <ReviewsSection />

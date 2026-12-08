@@ -195,6 +195,9 @@ export default function SiteFooter({ isHome = false }: { isHome?: boolean }) {
           <p
             dangerouslySetInnerHTML={{ __html: settings.footer.copyrightText }}
           />
+          <p className="footer-credit">
+            Crafted with care by <strong>Tashfeen Bin Riaz</strong>
+          </p>
         </div>
       </div>
     </footer>

@@ -202,7 +202,7 @@ export default function CompanyProfilePage() {
         </section>
 
         {/* Services Section */}
-        <section className="section dark-section" id="services" style={{ background: 'linear-gradient(160deg, #0A0A0B, #1A1A1D)', color: 'white' }}>
+        <section className="section dark-section" id="services" style={{ background: 'linear-gradient(160deg, #000000, #1A1A1D)', color: 'white' }}>
           <div className="container">
             <div className="section-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '25px', marginBottom: '42px' }}>
               <div>
@@ -333,7 +333,7 @@ export default function CompanyProfilePage() {
         </section>
 
         {/* CEO Message */}
-        <section className="section ceo" style={{ background: 'linear-gradient(180deg, #0A0A0B, #121214)' }}>
+        <section className="section ceo" style={{ background: 'linear-gradient(180deg, #000000, #121214)' }}>
           <div className="container ceo-wrap">
             <div className="ceo-image" style={{ height: '450px', borderRadius: '16px', overflow: 'hidden', background: 'var(--clr-gray-200)', boxShadow: '0 8px 30px rgba(27, 67, 50, 0.12)' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -364,7 +364,7 @@ export default function CompanyProfilePage() {
         {/* Contact Section */}
         <section className="section contact-section" id="contact" style={{ background: 'var(--bg)', color: 'white' }}>
           <div className="container">
-            <div className="contact-panel" style={{ border: '1px solid rgba(201, 169, 97, 0.28)', borderRadius: '20px', padding: 'clamp(28px, 5vw, 60px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '30px', background: 'linear-gradient(120deg, #1A1A1D, #0A0A0B)' }}>
+            <div className="contact-panel" style={{ border: '1px solid rgba(201, 169, 97, 0.28)', borderRadius: '20px', padding: 'clamp(28px, 5vw, 60px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '30px', background: 'linear-gradient(120deg, #1A1A1D, #000000)' }}>
               <div>
                 <div className="eyebrow" style={{ color: 'var(--clr-accent-light)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' }}>Have a story to tell?</div>
                 <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', margin: '12px 0', color: '#fff' }}>Let’s make<br />something meaningful.</h2>
